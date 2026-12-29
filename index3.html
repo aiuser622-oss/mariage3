@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mariage d’Awa et Moussa</title>
+<meta name="claude:search" content="Invitation de mariage pour téléphone : enveloppe d’où sort une carte à quatre volets à déplier, avec petit Coran pour l’audio. Vert émeraude, ivoire et or.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--fonce:#061c17;--vert:#0f3d33;--or:#d4af6a;--ivoire:#f8f1df}
+html,body{height:100%;overflow:hidden;background:var(--fonce)}
+body{color:var(--ivoire);font:1.15rem/1.5 "Cormorant Garamond",Georgia,serif;text-align:center}
+.ecran{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:1rem 1rem 6rem;background:radial-gradient(circle at 50% 40%,#175245,var(--fonce) 75%)}
+h2{font:400 2.6rem/1.2 "Pinyon Script",cursive;color:var(--or)}
+button{font:inherit;cursor:pointer}
+
+#enveloppe{z-index:5;transition:opacity .8s,visibility .8s}
+.env{position:relative;width:min(90vw,400px);aspect-ratio:3/2;margin-top:.5rem;border:0;background:#cdbb92;perspective:900px}
+.env>span{position:absolute;display:block}
+.papier{left:8%;right:8%;top:8%;bottom:8%;background:var(--ivoire);border:2px double var(--or);color:var(--vert);font:2.4rem "Pinyon Script",cursive;padding-top:.5rem;z-index:1;transition:transform 1.2s .9s}
+.poche{inset:0;background:#eadfc4;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.rabat{left:0;right:0;top:0;height:62%;background:#e2d3ae;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s,z-index 0s .45s;z-index:3}
+.sceau{left:calc(50% - 34px);top:calc(58% - 34px);width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1dc9f,#8d6a2f);color:var(--fonce);font:1.7rem/68px "Pinyon Script",cursive;z-index:4;transition:opacity .4s}
+.ouvert .rabat{transform:rotateX(180deg);z-index:0}
+.ouvert .sceau{opacity:0}
+.ouvert .papier{transform:translateY(-95%)}
+#enveloppe.parti{opacity:0;visibility:hidden}
+
+.carte{position:relative;width:min(92vw,400px,62vh);aspect-ratio:1;background:var(--ivoire);color:var(--vert);perspective:1000px;box-shadow:0 30px 60px #0009;transform:translateY(40vh) scale(.4);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.sortie .carte{transform:none}
+.coeur{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:2.6rem/1.1 "Pinyon Script",cursive;border:6px double var(--or)}
+.volet{position:absolute;inset:0;border:0;background:var(--vert);color:var(--or);transition:transform .9s,opacity .9s;z-index:2}
+.volet span{position:absolute;width:40%;left:30%;line-height:1.2}
+.haut{clip-path:polygon(0 0,100% 0,50% 50%);transform-origin:top}.haut span{top:13%}
+.bas{clip-path:polygon(0 100%,100% 100%,50% 50%);transform-origin:bottom;background:#124a3d}.bas span{bottom:13%}
+.gauche{clip-path:polygon(0 0,50% 50%,0 100%);transform-origin:left;background:#175245}.gauche span{left:2%;width:32%;top:45%}
+.droite{clip-path:polygon(100% 0,50% 50%,100% 100%);transform-origin:right;background:#175245}.droite span{left:auto;right:2%;width:32%;top:45%}
+.haut.leve{transform:rotateX(150deg);opacity:.2}.bas.leve{transform:rotateX(-150deg);opacity:.2}
+.gauche.leve{transform:rotateY(-150deg);opacity:.2}.droite.leve{transform:rotateY(150deg);opacity:.2}
+
+.face{z-index:8;overflow:auto;justify-content:safe center;visibility:hidden;opacity:0;transform:perspective(1200px) rotateX(-75deg);transform-origin:top;transition:.8s;border:6px double var(--or)}
+.face.visible{visibility:visible;opacity:1;transform:none}
+.face>*{max-width:420px;flex-shrink:0}
+.fermer{padding:.5rem 1.6rem;border:1px solid var(--or);border-radius:40px;background:none;color:var(--ivoire);text-decoration:none}
+.ar{font:1.6rem/2.1 "Amiri",serif;color:var(--or)}
+.rideau{position:absolute;top:0;bottom:0;left:0;width:51%;z-index:2;background:repeating-linear-gradient(90deg,#0f3d33 0,#24705e 18px,#0f3d33 36px);border-inline:1px solid var(--or);transition:transform 2.6s .6s;transform-origin:left;pointer-events:none}
+.rideau.r{left:auto;right:0;transform-origin:right}
+.visible .rideau{transform:translateX(-90%) scaleX(.6)}.visible .rideau.r{transform:translateX(90%) scaleX(.6)}
+.cases{display:grid;grid-template-columns:repeat(4,4.6rem);gap:.4rem}
+.cases div{border:1px solid var(--or);border-radius:40px 40px 6px 6px;padding:1rem 0 .5rem;font-size:.95rem}
+.cases b{display:block;font-size:2rem;color:var(--or)}
+
+#coran{position:fixed;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));z-index:15;width:76px;height:76px;border-radius:50%;border:1px solid var(--or);background:var(--fonce);cursor:pointer}
+#coran[hidden]{display:none}
+#coran svg{position:absolute;inset:0;margin:auto;width:56px;height:56px;transition:.4s}
+#coran .ouv,#coran.joue .fer{opacity:0;transform:scaleX(.2)}
+#coran.joue .ouv{opacity:1;transform:none}
+#coran.joue{animation:halo 2s infinite}
+.gratter{width:min(82vw,330px);aspect-ratio:1;border-radius:50%;border:2px solid var(--or);outline:1px solid #d4af6a66;outline-offset:10px;overflow:hidden;display:grid;place-content:center;background:var(--ivoire);color:var(--vert);line-height:1.15}
+.gratter strong{font-size:6rem}
+.gratter canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+.gratter.vu canvas{opacity:0;pointer-events:none}
+.gratter{position:relative;width:min(70vw,280px,42vh)}
+.gratter strong{font-size:5rem}
+#jour{justify-content:flex-start;gap:0;padding-top:0}
+.bloc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;min-height:calc(100% - 1rem);padding-top:1rem}
+#defiler{position:fixed;left:50%;translate:-50%;bottom:calc(.6rem + env(safe-area-inset-bottom,0px));z-index:14;color:var(--or);font-size:1rem;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+#defiler::after{content:"";display:block;width:14px;height:14px;margin:0 auto;border:solid var(--or);border-width:0 2px 2px 0;rotate:45deg;animation:rebond 1.2s infinite}
+#defiler.la{opacity:1}
+@keyframes rebond{50%{translate:0 7px}}
+.papier>*{display:block;font-style:normal;line-height:1.4}
+.papier span{font:1.1rem/1.8 "Amiri",serif}
+.papier b{font:400 2.2rem/1.3 "Pinyon Script",cursive}
+.papier em{font:italic 1.05rem "Cormorant Garamond",serif}
+.env{animation:appel 2.6s ease-in-out infinite}
+.sceau{animation:halo 1.3s infinite}
+#enveloppe p{color:var(--or);animation:clignote 1.3s ease-in-out infinite}
+.ouvert .env,.ouvert .sceau,.ouvert p{animation:none}
+@keyframes appel{0%,55%,100%{translate:0 0;rotate:0deg;scale:1}15%{translate:0 -14px;scale:1.06}25%{rotate:-4deg;translate:0 -14px}33%{rotate:4deg;translate:0 -14px}41%{rotate:-3deg}49%{rotate:2deg}}
+@keyframes clignote{50%{opacity:.35}}
+.coeur{animation:coeur 3s ease-in-out infinite}
+.volet span{animation:vague 2.4s ease-in-out infinite}
+.droite span{animation-delay:.6s}.bas span{animation-delay:1.2s}.gauche span{animation-delay:1.8s}
+h2{animation:lueur 2.5s ease-in-out infinite}
+@keyframes coeur{50%{scale:1.04}}
+@keyframes vague{50%{scale:1.14;color:#fff0c2}}
+@keyframes lueur{50%{text-shadow:0 0 18px #d4af6a}}
+.carte{animation:plane 4s ease-in-out infinite}
+.face.visible>:not(.rideau):not(.bloc),.face.visible .bloc>*{animation:monte 1s cubic-bezier(.2,1.4,.4,1) .3s backwards}
+.face.visible>h2,.face.visible .bloc>h2{animation:monte 1s .3s backwards,lueur 2.5s 1.3s infinite}
+.face.visible>:nth-child(n+2):not(.rideau):not(.bloc),.face.visible .bloc>:nth-child(2){animation-delay:.6s}
+.face.visible>:nth-child(n+4):not(.rideau),.face.visible .bloc>:nth-child(n+3){animation-delay:.9s}
+.face.visible .cases div{animation:saut 1.6s ease-in-out infinite}
+.cases div:nth-child(2){animation-delay:.2s!important}.cases div:nth-child(3){animation-delay:.4s!important}.cases div:nth-child(4){animation-delay:.6s!important}
+.gratter::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#fff8 50%,transparent 60%);animation:reflet 2.4s infinite}
+.gratter.vu::after{display:none}
+@keyframes plane{50%{translate:0 -10px;box-shadow:0 40px 70px #000a,0 0 40px #d4af6a66}}
+@keyframes monte{from{opacity:0;translate:0 40px;scale:.85}}
+@keyframes saut{50%{translate:0 -9px}}
+@keyframes reflet{from{translate:-100% 0}60%,to{translate:100% 0}}
+.ecran::before,.ecran::after{content:"";position:absolute;top:0;left:0;width:96px;height:96px;pointer-events:none;z-index:3;transform-origin:0 0;animation:brise 3.5s ease-in-out infinite alternate;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpath d='M0 8Q40 14 56 44M8 0Q12 44 34 66' fill='none' stroke='%237fa37a' stroke-width='3'/%3E%3Cg fill='%237fa37a'%3E%3Cellipse cx='50' cy='18' rx='12' ry='6'/%3E%3Cellipse cx='16' cy='54' rx='6' ry='12'/%3E%3C/g%3E%3Cg fill='%23f6d5cd' stroke='%23d98f80' stroke-width='2'%3E%3Ccircle cx='20' cy='20' r='17'/%3E%3Ccircle cx='52' cy='43' r='11'/%3E%3Ccircle cx='33' cy='65' r='8'/%3E%3C/g%3E%3Cpath d='M20 12a8 8 0 1 1-8 9q2 8 10 5t2-8M52 38a5 5 0 1 1-4 7' fill='none' stroke='%23d98f80' stroke-width='2'/%3E%3C/svg%3E") 0 0/contain no-repeat}
+.ecran::after{left:auto;right:0;transform-origin:50% 0;scale:-1 1;animation-delay:-1.7s}
+.alliances{display:block;width:100px;height:52px;flex-shrink:0;fill:none;stroke:#d4af6a;stroke-width:4;filter:drop-shadow(0 0 5px #d4af6a)}
+.alliances circle{animation:union 3s ease-in-out infinite}
+.alliances circle+circle{animation-name:union2}
+.amour{position:fixed;bottom:-30px;z-index:10;pointer-events:none;font-style:normal;color:#e8a296;opacity:0;animation:envol linear infinite}
+@keyframes brise{to{rotate:7deg}}
+@keyframes union{0%,100%{translate:-12px 0}50%{translate:5px 0}}
+@keyframes union2{0%,100%{translate:12px 0}50%{translate:-5px 0}}
+@keyframes envol{15%,70%{opacity:.8}to{translate:25px -90vh;opacity:0}}
+.env{transition:translate .9s}
+.ouvert .env{translate:0 5rem}
+#enveloppe h2,#enveloppe .alliances{transition:opacity .5s}
+#enveloppe.ouvert h2,#enveloppe.ouvert .alliances{opacity:0;animation:none}
+@keyframes halo{50%{box-shadow:0 0 30px 6px #d4af6a66}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}*::before,*::after{animation:none!important}.amour{display:none}}
+</style>
+</head>
+<body>
+<main class="ecran" id="table">
+  <h2>Ouvrez chaque volet</h2>
+  <div class="carte">
+    <div class="coeur">Awa<br>&amp;<br>Moussa</div>
+    <button class="volet haut" data-f="lettre"><span>Notre message</span></button>
+    <button class="volet droite" data-f="jour"><span>Le grand jour</span></button>
+    <button class="volet bas" data-f="benir"><span>La bénédiction</span></button>
+    <button class="volet gauche" data-f="compte"><span>Bientôt</span></button>
+  </div>
+</main>
+<div class="ecran" id="enveloppe"><h2>Vous êtes invité</h2>
+  <button class="env" id="ouvrir" aria-label="Ouvrir l’enveloppe"><span class="papier"><span lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span><b>Awa &amp; Moussa</b><em>vous invitent à leur mariage</em></span><span class="poche"></span><span class="rabat"></span><span class="sceau">AM</span></button>
+  <p>Touchez l’enveloppe</p>
+</div>
+<section class="ecran face" id="lettre"><h2>Chers proches</h2>
+  <p>C’est avec une immense joie que nous, Awa et Moussa, vous convions à la célébration de notre mariage.</p>
+  <p>Entourés de nos familles, nous serions honorés de partager ce moment avec vous.</p>
+  <p><em>Votre présence sera notre plus beau cadeau.</em></p><button class="fermer">Replier</button></section>
+<section class="ecran face" id="jour"><div class="bloc"><h2>Le grand jour</h2>
+  <p>Grattez l’or pour découvrir la date</p>
+  <div class="gratter" id="gratter"><span data-c="semaine"></span><strong data-c="numero"></strong><span data-c="mois"></span><canvas width="330" height="330"></canvas></div>
+  <button class="fermer" id="voirDate">Afficher la date</button>
+  <p>à <span data-c="heure"></span></p></div>
+  <div class="bloc"><h2>Le lieu</h2><p data-c="lieu"></p>
+  <a class="fermer" id="plan" target="_blank" rel="noopener">Voir le lieu sur la carte</a><button class="fermer">Replier</button></div></section>
+<section class="ecran face" id="benir"><span class="rideau"></span><span class="rideau r"></span><h2>Que Dieu nous bénisse</h2>
+  <p class="ar" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَنَا وَبَارَكَ عَلَيْنَا وَجَمَعَ بَيْنَنَا فِي خَيْرٍ</p>
+  <p>Qu’Allah nous bénisse, qu’Il répande sur nous Sa bénédiction et nous unisse dans le bien.</p><button class="fermer">Replier</button></section>
+<section class="ecran face" id="compte"><h2 id="titre">Plus que</h2>
+  <div class="cases"><div><b id="j"></b>jours</div><div><b id="h"></b>heures</div><div><b id="m"></b>min</div><div><b id="s"></b>sec</div></div>
+  <p>Avec tout notre amour</p><button class="fermer">Replier</button></section>
+<div id="defiler" aria-hidden="true">Faites défiler</div>
+<button id="coran" hidden aria-label="Écouter le Coran">
+  <svg class="fer" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="14" y="6" width="38" height="52" rx="4" fill="#175245" stroke="#c9a45c" stroke-width="2"/>
+    <path d="M20 6v52" stroke="#c9a45c" stroke-width="2"/>
+    <rect x="25" y="13" width="22" height="38" fill="none" stroke="#c9a45c"/>
+    <path d="M36 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c9a45c"/>
+  </svg>
+  <svg class="ouv" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M3 16q16-7 29 3 13-10 29-3v36q-16-6-29 3-13-9-29-3z" fill="#175245" stroke="#c9a45c" stroke-width="2"/>
+    <path d="M7 18q13-4 25 4 12-8 25-4v29q-13-3-25 4-12-7-25-4z" fill="#fbf6ea"/>
+    <path d="M32 22v29M12 26q8-1 15 3M12 33q8-1 15 3M12 40q8-1 15 3M52 26q-8-1-15 3M52 33q-8-1-15 3M52 40q-8-1-15 3" fill="none" stroke="#9a7733" stroke-width="1.5"/>
+  </svg>
+</button>
+<script>
+/* ===== CONFIGURATION ===== */
+const CONFIG = {date:"2027-04-17T16:00:00+00:00", lieu:"Dixieme Riao, Thies", audio:"coran.mp3", gps:"14.792019, -16.937543"};
+const $ = id => document.getElementById(id);
+const d = new Date(CONFIG.date);
+const f = o => d.toLocaleDateString("fr-FR",{timeZone:"Africa/Dakar",...o});
+const t = {lieu:CONFIG.lieu, semaine:f({weekday:"long"}), numero:f({day:"numeric"}), mois:f({month:"long",year:"numeric"}),
+  heure:d.toLocaleTimeString("fr-FR",{timeZone:"Africa/Dakar",hour:"2-digit",minute:"2-digit"}).replace(":"," h ")};
+document.querySelectorAll("[data-c]").forEach(e => e.textContent = t[e.dataset.c]);
+$("plan").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.gps);
+const son = new Audio(CONFIG.audio), btn = $("coran");
+son.onplay = son.onpause = () => { btn.classList.toggle("joue",!son.paused); btn.setAttribute("aria-label", son.paused ? "Écouter le Coran" : "Mettre en pause"); };
+btn.onclick = () => son.paused ? son.play().catch(()=>{}) : son.pause();
+
+$("ouvrir").onclick = () => {
+  $("enveloppe").classList.add("ouvert"); btn.hidden = false; son.play().catch(()=>{});
+  setTimeout(() => { $("enveloppe").classList.add("parti"); $("table").classList.add("sortie"); }, 4800);
+};
+document.querySelectorAll(".volet").forEach(v => v.onclick = () => {
+  v.classList.add("leve");
+  setTimeout(() => $(v.dataset.f).classList.add("visible"), 700);
+});
+document.querySelectorAll("button.fermer:not(#voirDate)").forEach(b => b.onclick = () => {
+  const face = b.closest(".face"); face.classList.remove("visible");
+  setTimeout(() => document.querySelector(`[data-f="${face.id}"]`).classList.remove("leve"), 500);
+});
+/* Date à gratter */
+const carre = $("gratter"), c = carre.querySelector("canvas"), x = c.getContext("2d");
+const g = x.createLinearGradient(0,0,330,330);
+[[0,"#8d6a2f"],[.5,"#f1dc9f"],[1,"#8d6a2f"]].forEach(s => g.addColorStop(...s));
+x.fillStyle = g; x.fillRect(0,0,330,330);
+x.globalCompositeOperation = "destination-out";
+let n = 0;
+c.onpointermove = c.onpointerdown = e => {
+  if (e.type === "pointermove" && !e.buttons) return;
+  const r = c.getBoundingClientRect();
+  x.beginPath(); x.arc((e.clientX-r.left)*330/r.width, (e.clientY-r.top)*330/r.height, 30, 0, 7); x.fill();
+  if (++n > 45) carre.classList.add("vu");
+};
+$("voirDate").onclick = () => carre.classList.add("vu");
+/* Icône : visible tant qu'il reste du contenu plus bas */
+const faces = [...document.querySelectorAll(".face")];
+const indice = () => {
+  const f = faces.find(e => e.classList.contains("visible"));
+  $("defiler").classList.toggle("la", !!f && f.scrollHeight - f.clientHeight - f.scrollTop > 20);
+};
+faces.forEach(f => {
+  f.addEventListener("scroll", indice, {passive:true});
+  new MutationObserver(() => { if (f.classList.contains("visible")) f.scrollTop = 0; setTimeout(indice, 850); }).observe(f, {attributes:true, attributeFilter:["class"]});
+});
+addEventListener("resize", indice);
+
+function tick() {
+  let r = Math.max(0,Math.floor((d-Date.now())/1000));
+  if (!r) $("titre").textContent = "C’est le grand jour";
+  [["j",86400],["h",3600],["m",60],["s",1]].forEach(([id,n]) => { $(id).textContent = Math.floor(r/n); r %= n; });
+}
+/* Alliances et cœurs */
+document.querySelectorAll("#table h2, #enveloppe h2, .face h2:first-of-type").forEach(h => h.insertAdjacentHTML("beforebegin",
+  '<svg class="alliances" viewBox="0 0 100 52" aria-hidden="true"><circle cx="38" cy="26" r="20"/><circle cx="62" cy="26" r="20"/></svg>'));
+for (let i = 0; i < 9; i++) {
+  const c = document.createElement("i");
+  c.className = "amour"; c.textContent = "♥";
+  c.style.cssText = `left:${5+Math.random()*90}%;font-size:${.8+Math.random()}rem;animation-duration:${7+Math.random()*6}s;animation-delay:${Math.random()*7}s`;
+  document.body.append(c);
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
