@@ -113,6 +113,12 @@ h2{animation:lueur 2.5s ease-in-out infinite}
 .ouvert .env{translate:0 5rem}
 #enveloppe h2,#enveloppe .alliances{transition:opacity .5s}
 #enveloppe.ouvert h2,#enveloppe.ouvert .alliances{opacity:0;animation:none}
+#apercu{display:block;width:100%;max-width:340px;border:3px solid var(--or);border-radius:160px 160px 12px 12px;overflow:hidden}
+#apercu svg{display:block;width:100%;font-family:"Cormorant Garamond",serif}
+.epingle{animation:pique 1.4s ease-in-out infinite}
+.onde{transform-origin:150px 166px;animation:onde 1.4s ease-out infinite}
+@keyframes pique{50%{translate:0 -14px}}
+@keyframes onde{from{scale:.3}to{scale:2.2;opacity:0}}
 @keyframes halo{50%{box-shadow:0 0 30px 6px #d4af6a66}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}*::before,*::after{animation:none!important}.amour{display:none}}
 </style>
@@ -125,7 +131,7 @@ h2{animation:lueur 2.5s ease-in-out infinite}
     <button class="volet haut" data-f="lettre"><span>Notre message</span></button>
     <button class="volet droite" data-f="jour"><span>Le grand jour</span></button>
     <button class="volet bas" data-f="benir"><span>La bénédiction</span></button>
-    <button class="volet gauche" data-f="compte"><span>Bientôt</span></button>
+    <button class="volet gauche" data-f="lieu"><span>Le lieu</span></button>
   </div>
 </main>
 <div class="ecran" id="enveloppe"><h2>Vous êtes invité</h2>
@@ -141,14 +147,20 @@ h2{animation:lueur 2.5s ease-in-out infinite}
   <div class="gratter" id="gratter"><span data-c="semaine"></span><strong data-c="numero"></strong><span data-c="mois"></span><canvas width="330" height="330"></canvas></div>
   <button class="fermer" id="voirDate">Afficher la date</button>
   <p>à <span data-c="heure"></span></p></div>
-  <div class="bloc"><h2>Le lieu</h2><p data-c="lieu"></p>
-  <a class="fermer" id="plan" target="_blank" rel="noopener">Voir le lieu sur la carte</a><button class="fermer">Replier</button></div></section>
+  <div class="bloc"><h2 id="titre">Plus que</h2>
+  <div class="cases"><div><b id="j"></b>jours</div><div><b id="h"></b>heures</div><div><b id="m"></b>min</div><div><b id="s"></b>sec</div></div>
+  <p>Avec tout notre amour</p><button class="fermer">Replier</button></div></section>
 <section class="ecran face" id="benir"><span class="rideau"></span><span class="rideau r"></span><h2>Que Dieu nous bénisse</h2>
   <p class="ar" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَنَا وَبَارَكَ عَلَيْنَا وَجَمَعَ بَيْنَنَا فِي خَيْرٍ</p>
   <p>Qu’Allah nous bénisse, qu’Il répande sur nous Sa bénédiction et nous unisse dans le bien.</p><button class="fermer">Replier</button></section>
-<section class="ecran face" id="compte"><h2 id="titre">Plus que</h2>
-  <div class="cases"><div><b id="j"></b>jours</div><div><b id="h"></b>heures</div><div><b id="m"></b>min</div><div><b id="s"></b>sec</div></div>
-  <p>Avec tout notre amour</p><button class="fermer">Replier</button></section>
+<section class="ecran face" id="lieu"><h2>Le lieu</h2><p data-c="lieu"></p>
+  <a id="apercu" target="_blank" rel="noopener" aria-label="Ouvrir le lieu dans Google Maps">
+    <svg viewBox="0 0 300 260"><rect width="300" height="260" fill="#f8f1df"/>
+    <path d="M-10 190Q90 150 150 170T310 110M70-10Q100 110 60 270M230-10Q190 100 250 270" fill="none" stroke="#d4af6a" stroke-width="10" opacity=".55"/>
+    <circle class="onde" cx="150" cy="166" r="18" fill="none" stroke="#0f3d33" stroke-width="3"/>
+    <g class="epingle"><path d="M150 170c-22-30-32-44-32-58a32 32 0 0 1 64 0c0 14-10 28-32 58z" fill="#0f3d33" stroke="#d4af6a" stroke-width="3"/><text x="150" y="123" text-anchor="middle" font-size="32" fill="#e8a296">♥</text></g>
+    <text x="150" y="230" text-anchor="middle" font-size="19" fill="#0f3d33">Touchez pour ouvrir le plan</text></svg></a>
+  <a class="fermer" id="plan" target="_blank" rel="noopener">Voir le lieu sur la carte</a><button class="fermer">Replier</button></section>
 <div id="defiler" aria-hidden="true">Faites défiler</div>
 <button id="coran" hidden aria-label="Écouter le Coran">
   <svg class="fer" viewBox="0 0 64 64" aria-hidden="true">
@@ -172,7 +184,7 @@ const f = o => d.toLocaleDateString("fr-FR",{timeZone:"Africa/Dakar",...o});
 const t = {lieu:CONFIG.lieu, semaine:f({weekday:"long"}), numero:f({day:"numeric"}), mois:f({month:"long",year:"numeric"}),
   heure:d.toLocaleTimeString("fr-FR",{timeZone:"Africa/Dakar",hour:"2-digit",minute:"2-digit"}).replace(":"," h ")};
 document.querySelectorAll("[data-c]").forEach(e => e.textContent = t[e.dataset.c]);
-$("plan").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.gps);
+$("apercu").href = $("plan").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.gps);
 const son = new Audio(CONFIG.audio), btn = $("coran");
 son.onplay = son.onpause = () => { btn.classList.toggle("joue",!son.paused); btn.setAttribute("aria-label", son.paused ? "Écouter le Coran" : "Mettre en pause"); };
 btn.onclick = () => son.paused ? son.play().catch(()=>{}) : son.pause();
